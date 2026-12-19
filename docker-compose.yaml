@@ -13,8 +13,10 @@ services:
         env_file:
             - .env/common.env
         ports:
-            - "3012:3012"
-            - "4012:4012"
+            - "127.0.0.1:3012:3012"
+            - "127.0.0.1:4012:4012"
+        security_opt:
+            - no-new-privileges:true
         networks:
             game_network:
                 ipv4_address: 30.3.1.200
@@ -35,7 +37,9 @@ services:
         env_file:
             - .env/common.env
         ports:
-         - 4200:4200
+         - "127.0.0.1:4200:4200"
+        security_opt:
+            - no-new-privileges:true
         networks:
             game_network:
         volumes:
@@ -53,7 +57,9 @@ services:
         env_file:
             - .env/common.env
         ports:
-            - 5432:5432
+            - "127.0.0.1:5432:5432"
+        security_opt:
+            - no-new-privileges:true
         volumes:
             - csgoPgData:/var/lib/postgresql/data
             # - ./postgres/postgresql.conf:/var/lib/postgresql/data/postgresql.conf
@@ -63,12 +69,12 @@ services:
     service-game-pgadmin:
         container_name: game-pgadmin
         image: dpage/pgadmin4
-        user: root
-        environment:
-            PGADMIN_DEFAULT_EMAIL: admin@admin.com
-            PGADMIN_DEFAULT_PASSWORD: root
+        env_file:
+            - .env/common.env
+        security_opt:
+            - no-new-privileges:true
         ports:
-            - 5050:80
+            - "127.0.0.1:5050:80"
         networks:
             game_network:
                 # volumes:
